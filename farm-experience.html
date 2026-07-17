@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farm Field Trips &amp; Agritourism | Gundaling Farm Berastagi</title>
+<meta name="description" content="Book a farm field trip at Gundaling Farm Berastagi. Watch Holstein cows being milked, see cheese-making live, taste fresh dairy products.">
+<link rel="alternate" hreflang="en" href="https://gundalingfarm.com/farm-experience.html">
+<link rel="alternate" hreflang="id" href="https://gundalingfarm.com/id/pengalaman-farm.html">
+<link rel="icon" type="image/png" href="cow_mascot.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      farm: { 50:'#f0f7ef',100:'#d8ecda',200:'#b3d9b7',300:'#82be89',
+              400:'#4a9c56',500:'#2C5F2D',600:'#1E4B1F',700:'#1E2F1C',
+              800:'#162318',900:'#0e1810' },
+      earth: { 50:'#fdf8f3',100:'#f9f1e7',200:'#F9F6EF',300:'#E6D5B8',
+               400:'#c4a882',500:'#a0845e',600:'#7B4B2D',700:'#5c3620' },
+      gold:'#F5C542', amber:'#E8943A',
+    },
+    fontFamily: {
+      display:['"Playfair Display"','Georgia','serif'],
+      body:['Nunito','sans-serif'],
+    },
+  }}
+}
+</script>
+
+<!-- Alpine.js (Intersect plugin MUST load before Alpine) -->
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<!-- GSAP + ScrollTrigger + SplitType -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  [x-cloak] { display: none !important; }
+  section[id] { scroll-margin-top: 100px; }
+  @media (prefers-reduced-motion: reduce) {
+    #waFloat { opacity: 1 !important; transform: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="font-body bg-earth-200 text-farm-900">
+
+<!-- ══════════ NAVIGATION ══════════ -->
+<nav
+  x-data="{
+    scrolled: false,
+    open: false,
+    init() {
+      window.addEventListener('scroll', () => { this.scrolled = window.scrollY > 60 }, { passive: true })
+    }
+  }"
+  :class="scrolled ? 'bg-farm-900/95 backdrop-blur-md shadow-lg py-3' : 'bg-transparent py-5'"
+  class="fixed top-0 inset-x-0 z-50 transition-all duration-300 px-6 lg:px-12 flex items-center justify-between"
+  aria-label="Main"
+>
+  <a href="index.html" aria-label="Gundaling Farm home">
+    <img src="logo_gundaling.png" alt="Gundaling Farm" class="h-12 w-auto brightness-0 invert">
+  </a>
+
+  <ul class="hidden lg:flex items-center gap-8 list-none">
+    <li><a href="index.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">Home</a></li>
+    <li><a href="products.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">Products</a></li>
+    <li><a href="farm-experience.html" class="font-body font-bold text-sm tracking-wide uppercase text-white border-b-2 border-gold pb-0.5 transition-colors">Farm Experience</a></li>
+    <li><a href="about.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">About</a></li>
+    <li><a href="contact.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">Contact</a></li>
+    <li class="flex items-center gap-1 text-white/50 text-sm font-body">
+      <a href="farm-experience.html" class="font-bold text-white">EN</a>
+      <span>/</span>
+      <a href="id/pengalaman-farm.html" class="hover:text-white transition-colors">ID</a>
+    </li>
+    <li>
+      <a href="https://gundalingfarmstead.com" target="_blank" rel="noopener"
+         class="text-sm font-bold text-amber hover:text-gold transition-colors">🍽️ Farmstead Restaurant ↗</a>
+    </li>
+    <li>
+      <a href="https://wa.me/6281234567890?text=Hi+Gundaling+Farm%2C+I%27d+like+to+book+a+field+trip"
+         target="_blank" rel="noopener"
+         class="bg-gold text-farm-900 font-body font-extrabold text-sm px-5 py-2 rounded-full hover:bg-amber transition-all cursor-pointer">
+        Book a Field Trip
+      </a>
+    </li>
+  </ul>
+
+  <button class="lg:hidden text-white p-2 cursor-pointer" @click="open = !open" aria-label="Toggle menu">
+    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path x-show="!open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      <path x-show="open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+  </button>
+
+  <div x-show="open" x-transition x-cloak
+       class="fixed inset-0 z-40 bg-farm-900/95 flex flex-col items-center justify-center gap-8 lg:hidden">
+    <a href="index.html" @click="open=false" class="text-white text-2xl font-display">Home</a>
+    <a href="products.html" @click="open=false" class="text-white text-2xl font-display">Products</a>
+    <a href="farm-experience.html" @click="open=false" class="text-white text-2xl font-display">Farm Experience</a>
+    <a href="about.html" @click="open=false" class="text-white text-2xl font-display">About</a>
+    <a href="contact.html" @click="open=false" class="text-white text-2xl font-display">Contact</a>
+    <div class="flex gap-4 text-white/60 font-body">
+      <a href="farm-experience.html" class="text-white font-bold">EN</a>
+      <span>/</span>
+      <a href="id/pengalaman-farm.html" @click="open=false" class="hover:text-white">ID</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ PAGE HERO ══════════ -->
+<header class="relative h-[65vh] min-h-[460px] flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('DJI_0026.JPG')"></div>
+  <div class="absolute inset-0 bg-farm-900/60"></div>
+  <div class="relative z-10 text-center px-6">
+    <nav aria-label="Breadcrumb" class="rv mb-4">
+      <ol class="flex items-center justify-center gap-2 font-body text-sm text-white/60 list-none">
+        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+        <li aria-hidden="true">→</li>
+        <li class="text-white/90" aria-current="page">Farm Experience</li>
+      </ol>
+    </nav>
+    <h1 class="page-h1 font-display text-white font-bold mb-4" style="font-size:clamp(2.4rem,5vw,3rem)">Experience the Farm</h1>
+    <p class="rv font-body text-white/70 text-lg" data-delay="0.15">Bring the whole family. See where your food is born.</p>
+  </div>
+</header>
+
+<!-- ══════════ FIELD TRIP STEPS ══════════ -->
+<section id="fieldtrip" class="bg-earth-200 py-24">
+  <div class="max-w-6xl mx-auto px-6 lg:px-12">
+    <h2 class="rv font-display text-farm-600 font-bold text-center mb-3" style="font-size:clamp(2rem,4vw,2.6rem)">
+      Come see where your food is born.
+    </h2>
+    <p class="rv font-body text-earth-600 text-center max-w-2xl mx-auto mb-16" data-delay="0.1">
+      A guided morning on a working dairy farm, from the milking barn to the tasting table.
+    </p>
+
+    <!-- Timeline: horizontal on desktop, vertical on mobile -->
+    <div id="tripTimeline" class="relative">
+      <!-- Connector line (desktop) -->
+      <div class="hidden md:block absolute top-6 left-[12%] right-[12%] h-1 bg-farm-300 rounded-full origin-left" id="tripLine"></div>
+      <!-- Connector line (mobile) -->
+      <div class="md:hidden absolute top-4 bottom-4 left-6 w-1 bg-farm-300 rounded-full" aria-hidden="true"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6 relative">
+        <div class="trip-step flex md:flex-col items-start md:items-center gap-5 md:gap-0 md:text-center pl-0">
+          <div class="trip-dot relative z-10 flex-none w-12 h-12 rounded-full bg-gold flex items-center justify-center font-display font-bold text-farm-900 text-xl">1</div>
+          <div class="md:mt-5">
+            <div class="text-3xl mb-2 hidden md:block">🚗</div>
+            <h3 class="font-display font-bold text-farm-800 text-lg mb-1">Arrive &amp; Meet Your Guide</h3>
+            <p class="font-body text-earth-600 text-sm leading-relaxed">Your guide welcomes you at the farm gate and plans the morning with you.</p>
+          </div>
+        </div>
+        <div class="trip-step flex md:flex-col items-start md:items-center gap-5 md:gap-0 md:text-center">
+          <div class="trip-dot relative z-10 flex-none w-12 h-12 rounded-full bg-gold flex items-center justify-center font-display font-bold text-farm-900 text-xl">2</div>
+          <div class="md:mt-5">
+            <div class="text-3xl mb-2 hidden md:block">🐄</div>
+            <h3 class="font-display font-bold text-farm-800 text-lg mb-1">Watch the Milking</h3>
+            <p class="font-body text-earth-600 text-sm leading-relaxed">See the Holstein herd milked from a safe viewing barrier. All ages welcome.</p>
+          </div>
+        </div>
+        <div class="trip-step flex md:flex-col items-start md:items-center gap-5 md:gap-0 md:text-center">
+          <div class="trip-dot relative z-10 flex-none w-12 h-12 rounded-full bg-gold flex items-center justify-center font-display font-bold text-farm-900 text-xl">3</div>
+          <div class="md:mt-5">
+            <div class="text-3xl mb-2 hidden md:block">🧪</div>
+            <h3 class="font-display font-bold text-farm-800 text-lg mb-1">See the Dairy in Action</h3>
+            <p class="font-body text-earth-600 text-sm leading-relaxed">Watch milk become yogurt, gelato and cheese in our on-farm dairy.</p>
+          </div>
+        </div>
+        <div class="trip-step flex md:flex-col items-start md:items-center gap-5 md:gap-0 md:text-center">
+          <div class="trip-dot relative z-10 flex-none w-12 h-12 rounded-full bg-gold flex items-center justify-center font-display font-bold text-farm-900 text-xl">4</div>
+          <div class="md:mt-5">
+            <div class="text-3xl mb-2 hidden md:block">🧀</div>
+            <h3 class="font-display font-bold text-farm-800 text-lg mb-1">Taste &amp; Take Home</h3>
+            <p class="font-body text-earth-600 text-sm leading-relaxed">Finish with a tasting, then stock up at the farm shop on your way out.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MASCOT BOOKING CTA ══════════ -->
+<section class="bg-farm-800 py-20 text-center">
+  <div class="max-w-xl mx-auto px-6"
+       x-data="{show:false}" x-intersect.once="setTimeout(()=>show=true,800)">
+    <div class="relative inline-block mb-6">
+      <img id="ctaMascot" src="cow_mascot.png" alt="Gundaling Farm cow mascot inviting you to book a field trip"
+           loading="lazy" class="h-40 w-auto mx-auto">
+      <div x-show="show" x-cloak
+           x-transition:enter="transition ease-out duration-300"
+           x-transition:enter-start="opacity-0 scale-90"
+           x-transition:enter-end="opacity-100 scale-100"
+           class="absolute -top-4 left-full -ml-4 bg-earth-200 border-2 border-gold rounded-2xl rounded-bl-none px-4 py-2 shadow-lg">
+        <p class="font-body font-extrabold text-farm-800 text-sm whitespace-nowrap">Let me show you around! 🐄</p>
+      </div>
+    </div>
+    <h2 class="rv font-display text-white font-bold mb-3" style="font-size:2.2rem">Book a Field Trip</h2>
+    <p class="rv font-body text-white/65 mb-6" data-delay="0.1">Available for schools, families &amp; corporate groups.</p>
+    <p class="rv font-body text-white/50 text-sm mb-8" data-delay="0.15">Min 10 pax · 2–3 hours · Contact for date</p>
+    <div class="rv" data-delay="0.2">
+      <a href="https://wa.me/6281234567890?text=Hi+Gundaling+Farm%2C+I%27d+like+to+book+a+field+trip"
+         target="_blank" rel="noopener"
+         class="inline-block bg-gold hover:bg-amber text-farm-900 font-body font-extrabold px-8 py-4 rounded-full transition-colors duration-200 cursor-pointer">
+        📱 Book via WhatsApp →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AGRITOURISM ACTIVITIES ══════════ -->
+<section class="bg-earth-200 py-20">
+  <div class="max-w-6xl mx-auto px-6 lg:px-12">
+    <p class="rv text-farm-500 font-body font-bold tracking-widest uppercase mb-2 text-center" style="font-size:0.7rem">Activities</p>
+    <h2 class="rv font-display text-farm-600 font-bold text-center mb-12" style="font-size:2.2rem" data-delay="0.1">More ways to spend the day</h2>
+
+    <div class="stagger-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="stagger-item bg-white rounded-2xl border border-earth-300/60 p-7">
+        <svg class="w-10 h-10 text-farm-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/>
+        </svg>
+        <h3 class="font-display font-bold text-farm-800 text-lg mb-1">Farm Tour</h3>
+        <p class="font-body text-farm-500 text-xs font-bold uppercase tracking-wider mb-2">60–90 min</p>
+        <p class="font-body text-earth-600 text-sm leading-relaxed">Walk the barns, pastures and gardens with a farm guide.</p>
+      </div>
+      <div class="stagger-item bg-white rounded-2xl border border-earth-300/60 p-7">
+        <svg class="w-10 h-10 text-farm-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>
+        </svg>
+        <h3 class="font-display font-bold text-farm-800 text-lg mb-1">Milking Experience</h3>
+        <p class="font-body text-farm-500 text-xs font-bold uppercase tracking-wider mb-2">Daily, mornings</p>
+        <p class="font-body text-earth-600 text-sm leading-relaxed">Watch the herd being milked and learn how fresh milk is handled.</p>
+      </div>
+      <div class="stagger-item bg-white rounded-2xl border border-earth-300/60 p-7">
+        <svg class="w-10 h-10 text-farm-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.87c1.355 0 2.697.055 4.024.165C17.155 8.51 18 9.473 18 10.608v2.513m-3-4.87v-1.5m-6 1.5v-1.5m12 9.75l-1.5.75a3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-3 0L3 16.5m15-3.38a48.474 48.474 0 00-6-.37c-2.032 0-4.034.125-6 .37m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.17c0 .62-.504 1.124-1.125 1.124H4.125A1.125 1.125 0 013 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 016 13.12"/>
+        </svg>
+        <h3 class="font-display font-bold text-farm-800 text-lg mb-1">Cheese Workshop</h3>
+        <p class="font-body text-farm-500 text-xs font-bold uppercase tracking-wider mb-2">By arrangement</p>
+        <p class="font-body text-earth-600 text-sm leading-relaxed">See fresh mozzarella stretched by hand, then taste the aged tommes.</p>
+      </div>
+      <div class="stagger-item bg-white rounded-2xl border border-earth-300/60 p-7">
+        <svg class="w-10 h-10 text-farm-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25M6.364 5.636l1.591 1.591M3 12h2.25m.114 5.364l1.591-1.591M12 18.75V21m4.773-4.227l1.591 1.591M18.75 12H21m-4.227-4.773l1.591-1.591M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+        </svg>
+        <h3 class="font-display font-bold text-farm-800 text-lg mb-1">Garden Walk</h3>
+        <p class="font-body text-farm-500 text-xs font-bold uppercase tracking-wider mb-2">Self-guided</p>
+        <p class="font-body text-earth-600 text-sm leading-relaxed">Stroll the vegetable rows, koi pond and highland flower beds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHAT TO EXPECT ══════════ -->
+<section class="bg-farm-800 py-16">
+  <div class="max-w-5xl mx-auto px-6 lg:px-12">
+    <h2 class="rv font-display text-white font-bold text-center mb-10" style="font-size:1.9rem">What to expect</h2>
+    <div class="stagger-grid grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="stagger-item bg-farm-700/50 rounded-xl p-5 text-center">
+        <p class="font-body text-gold text-xs font-extrabold uppercase tracking-wider mb-1">Duration</p>
+        <p class="font-body text-white/85 font-bold">2–3 hours</p>
+      </div>
+      <div class="stagger-item bg-farm-700/50 rounded-xl p-5 text-center">
+        <p class="font-body text-gold text-xs font-extrabold uppercase tracking-wider mb-1">Group size</p>
+        <p class="font-body text-white/85 font-bold">10–100 pax</p>
+      </div>
+      <div class="stagger-item bg-farm-700/50 rounded-xl p-5 text-center">
+        <p class="font-body text-gold text-xs font-extrabold uppercase tracking-wider mb-1">Best time</p>
+        <p class="font-body text-white/85 font-bold">09:00–12:00</p>
+      </div>
+      <div class="stagger-item bg-farm-700/50 rounded-xl p-5 text-center">
+        <p class="font-body text-gold text-xs font-extrabold uppercase tracking-wider mb-1">Wear</p>
+        <p class="font-body text-white/85 font-bold">Comfortable shoes</p>
+      </div>
+      <div class="stagger-item bg-farm-700/50 rounded-xl p-5 text-center">
+        <p class="font-body text-gold text-xs font-extrabold uppercase tracking-wider mb-1">Photography</p>
+        <p class="font-body text-white/85 font-bold">✓ Encouraged</p>
+      </div>
+      <div class="stagger-item bg-farm-700/50 rounded-xl p-5 text-center">
+        <p class="font-body text-gold text-xs font-extrabold uppercase tracking-wider mb-1">Parking</p>
+        <p class="font-body text-white/85 font-bold">✓ Available</p>
+      </div>
+      <div class="stagger-item bg-farm-700/50 rounded-xl p-5 text-center">
+        <p class="font-body text-gold text-xs font-extrabold uppercase tracking-wider mb-1">Halal</p>
+        <p class="font-body text-white/85 font-bold">✓ Certified</p>
+      </div>
+      <div class="stagger-item bg-farm-700/50 rounded-xl p-5 text-center">
+        <p class="font-body text-gold text-xs font-extrabold uppercase tracking-wider mb-1">Age</p>
+        <p class="font-body text-white/85 font-bold">All ages welcome</p>
+      </div>
+      <div class="stagger-item bg-farm-700/50 rounded-xl p-5 text-center">
+        <p class="font-body text-gold text-xs font-extrabold uppercase tracking-wider mb-1">Farm shop</p>
+        <p class="font-body text-white/85 font-bold">09:00–17:00 daily</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="bg-earth-200 py-20">
+  <div class="max-w-3xl mx-auto px-6" x-data="{ open: null }">
+    <h2 class="rv font-display text-farm-600 font-bold text-center mb-10" style="font-size:2.2rem">Frequently asked questions</h2>
+
+    <div class="rv space-y-3">
+      <div class="bg-white rounded-xl border border-earth-300/60 overflow-hidden">
+        <button @click="open = open === 1 ? null : 1"
+                class="w-full flex items-center justify-between gap-4 text-left px-6 py-4 cursor-pointer"
+                :aria-expanded="open === 1">
+          <span class="font-body font-bold text-farm-800">Can we watch the cows being milked?</span>
+          <svg class="w-5 h-5 text-farm-500 flex-none transition-transform duration-300" :class="open === 1 ? 'rotate-180' : ''"
+               fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="faq-answer px-6" x-ref="a1">
+          <p class="font-body text-earth-600 text-sm leading-relaxed pb-5">
+            Yes. Milking happens every morning and visitors watch from a safe viewing
+            barrier just beside the milking barn. It is the highlight of every field trip.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-earth-300/60 overflow-hidden">
+        <button @click="open = open === 2 ? null : 2"
+                class="w-full flex items-center justify-between gap-4 text-left px-6 py-4 cursor-pointer"
+                :aria-expanded="open === 2">
+          <span class="font-body font-bold text-farm-800">Is it safe for young children?</span>
+          <svg class="w-5 h-5 text-farm-500 flex-none transition-transform duration-300" :class="open === 2 ? 'rotate-180' : ''"
+               fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="faq-answer px-6" x-ref="a2">
+          <p class="font-body text-earth-600 text-sm leading-relaxed pb-5">
+            Absolutely. All animal areas are viewed from behind barriers, paths are stroller-friendly,
+            and our guides are experienced with school groups of all ages.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-earth-300/60 overflow-hidden">
+        <button @click="open = open === 3 ? null : 3"
+                class="w-full flex items-center justify-between gap-4 text-left px-6 py-4 cursor-pointer"
+                :aria-expanded="open === 3">
+          <span class="font-body font-bold text-farm-800">Do you have parking?</span>
+          <svg class="w-5 h-5 text-farm-500 flex-none transition-transform duration-300" :class="open === 3 ? 'rotate-180' : ''"
+               fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="faq-answer px-6" x-ref="a3">
+          <p class="font-body text-earth-600 text-sm leading-relaxed pb-5">
+            Yes, free on-site parking for cars and buses, shared with Gundaling Farmstead Restaurant next door.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-earth-300/60 overflow-hidden">
+        <button @click="open = open === 4 ? null : 4"
+                class="w-full flex items-center justify-between gap-4 text-left px-6 py-4 cursor-pointer"
+                :aria-expanded="open === 4">
+          <span class="font-body font-bold text-farm-800">Is the farm halal?</span>
+          <svg class="w-5 h-5 text-farm-500 flex-none transition-transform duration-300" :class="open === 4 ? 'rotate-180' : ''"
+               fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="faq-answer px-6" x-ref="a4">
+          <p class="font-body text-earth-600 text-sm leading-relaxed pb-5">
+            Yes. Our dairy products are halal certified. Ask our staff at the farm shop if you would like details.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-earth-300/60 overflow-hidden">
+        <button @click="open = open === 5 ? null : 5"
+                class="w-full flex items-center justify-between gap-4 text-left px-6 py-4 cursor-pointer"
+                :aria-expanded="open === 5">
+          <span class="font-body font-bold text-farm-800">What is the minimum group size?</span>
+          <svg class="w-5 h-5 text-farm-500 flex-none transition-transform duration-300" :class="open === 5 ? 'rotate-180' : ''"
+               fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="faq-answer px-6" x-ref="a5">
+          <p class="font-body text-earth-600 text-sm leading-relaxed pb-5">
+            Guided field trips start at 10 people. Smaller groups and families are welcome to
+            visit the farm shop and gardens any day without a booking.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-earth-300/60 overflow-hidden">
+        <button @click="open = open === 6 ? null : 6"
+                class="w-full flex items-center justify-between gap-4 text-left px-6 py-4 cursor-pointer"
+                :aria-expanded="open === 6">
+          <span class="font-body font-bold text-farm-800">What can we buy at the farm shop?</span>
+          <svg class="w-5 h-5 text-farm-500 flex-none transition-transform duration-300" :class="open === 6 ? 'rotate-180' : ''"
+               fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="faq-answer px-6" x-ref="a6">
+          <p class="font-body text-earth-600 text-sm leading-relaxed pb-5">
+            Fresh milk, flavour milk, yogurt drinks, gelato, all five of our cheeses,
+            plus sausages, smoked meats, jams and Karo spice pastes.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-earth-300/60 overflow-hidden">
+        <button @click="open = open === 7 ? null : 7"
+                class="w-full flex items-center justify-between gap-4 text-left px-6 py-4 cursor-pointer"
+                :aria-expanded="open === 7">
+          <span class="font-body font-bold text-farm-800">How far is the farm from Berastagi town centre?</span>
+          <svg class="w-5 h-5 text-farm-500 flex-none transition-transform duration-300" :class="open === 7 ? 'rotate-180' : ''"
+               fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="faq-answer px-6" x-ref="a7">
+          <p class="font-body text-earth-600 text-sm leading-relaxed pb-5">
+            About 10 minutes by car, on Jl. Jamin Ginting in Desa Jaranguda. Follow the
+            signs for Gundaling Farmstead Restaurant; the farm is on the same grounds.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SCHOOL PROGRAMS ══════════ -->
+<section class="bg-earth-100 py-16 text-center border-t border-earth-300/40">
+  <div class="max-w-2xl mx-auto px-6">
+    <div class="rv text-4xl mb-4">🎒</div>
+    <h2 class="rv font-display text-farm-600 font-bold mb-3" style="font-size:1.9rem" data-delay="0.05">School Programs</h2>
+    <p class="rv font-body text-earth-600 mb-8" data-delay="0.1">
+      Curriculum-aligned farm visits for primary &amp; secondary schools.
+    </p>
+    <div class="rv" data-delay="0.15">
+      <a href="https://wa.me/6281234567890?text=Hi+Gundaling+Farm%2C+I%27d+like+the+school+program+info+pack"
+         target="_blank" rel="noopener"
+         class="inline-block bg-farm-500 hover:bg-farm-600 text-white font-body font-extrabold px-8 py-4 rounded-full transition-colors duration-200 cursor-pointer">
+        📱 Get Info Pack via WhatsApp →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="bg-farm-900 overflow-hidden">
+  <div class="relative h-20 bg-black/15 border-y border-white/[0.07] overflow-hidden">
+    <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-farm-400 via-farm-500 to-farm-400"></div>
+    <img id="walkMascot" src="cow_mascot.png" alt="" role="presentation" aria-hidden="true"
+         loading="lazy" class="absolute bottom-1.5 h-16 w-auto" style="left:-80px">
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 lg:px-12 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div class="lg:col-span-1">
+      <img src="logo_gundaling.png" alt="Gundaling Farm" loading="lazy" class="h-14 w-auto brightness-0 invert opacity-85 mb-4">
+      <p class="font-body text-sm text-white/50 leading-relaxed max-w-[260px]">
+        Fresh Holstein dairy, artisan cheese, and agritourism
+        in the highlands of Berastagi, North Sumatra. Est. 2005.
+      </p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-farm-700/30 border border-farm-500/30 text-farm-300">🌱 Organic</span>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-gold/10 border border-gold/20 text-gold">⭐ Est. 2005</span>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber/10 border border-amber/20 text-amber">🐄 Holstein</span>
+      </div>
+    </div>
+
+    <div>
+      <h5 class="font-body font-extrabold text-xs tracking-widest uppercase text-gold mb-4">The Farm</h5>
+      <ul class="space-y-2.5 list-none">
+        <li><a href="products.html" class="font-body text-sm text-white/50 hover:text-white transition-colors">Products</a></li>
+        <li><a href="farm-experience.html" class="font-body text-sm text-white/50 hover:text-white transition-colors">Farm Experience</a></li>
+        <li><a href="farm-experience.html#fieldtrip" class="font-body text-sm text-white/50 hover:text-white transition-colors">Field Trips</a></li>
+        <li><a href="about.html" class="font-body text-sm text-white/50 hover:text-white transition-colors">Our Story</a></li>
+        <li><a href="contact.html" class="font-body text-sm text-white/50 hover:text-white transition-colors">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5 class="font-body font-extrabold text-xs tracking-widest uppercase text-gold mb-4">Our Products</h5>
+      <ul class="space-y-2.5 list-none">
+        <li><a href="products.html#milk" class="font-body text-sm text-white/50 hover:text-white transition-colors">Fresh Milk</a></li>
+        <li><a href="products.html#flavour" class="font-body text-sm text-white/50 hover:text-white transition-colors">Flavour Milk</a></li>
+        <li><a href="products.html#yogurt" class="font-body text-sm text-white/50 hover:text-white transition-colors">Yogurt Drink</a></li>
+        <li><a href="products.html#gelato" class="font-body text-sm text-white/50 hover:text-white transition-colors">Farm Gelato</a></li>
+        <li><a href="products.html#cheese" class="font-body text-sm text-white/50 hover:text-white transition-colors">Artisan Cheese</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5 class="font-body font-extrabold text-xs tracking-widest uppercase text-gold mb-4">Find Us</h5>
+      <div class="space-y-3">
+        <p class="font-body text-sm text-white/50 leading-relaxed">📍 Jl. Jamin Ginting, Desa Jaranguda,<br>Berastagi 22158, North Sumatra</p>
+        <p class="font-body text-sm text-white/50">🕐 09:00–17:00 Daily</p>
+        <p class="font-body text-sm text-white/50">📞 +62 812-3456-7890</p>
+        <p class="font-body text-sm text-white/50">✉️ info@gundalingfarm.com</p>
+        <a href="https://gundalingfarmstead.com" target="_blank" rel="noopener"
+           class="block font-body font-bold text-sm text-amber hover:text-gold transition-colors mt-2">
+          🍽️ Dine at Farmstead Restaurant →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-white/[0.07] max-w-6xl mx-auto px-6 lg:px-12 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+    <p class="font-body text-xs text-white/25">© 2025 Gundaling Farm · PT. Putra Indo Mandiri Sejahtera</p>
+    <div class="flex gap-4">
+      <a href="https://pimsgundaling.com" target="_blank" rel="noopener" class="font-body text-xs text-white/25 hover:text-white/50 transition-colors">pimsgundaling.com</a>
+      <a href="https://gundalingfarmstead.com" target="_blank" rel="noopener" class="font-body text-xs text-white/25 hover:text-white/50 transition-colors">gundalingfarmstead.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/6281234567890?text=Hi+Gundaling+Farm%2C+saya+tertarik+dengan+produk+%2F+kunjungan+farm"
+   target="_blank" rel="noopener" id="waFloat" aria-label="Chat on WhatsApp"
+   class="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-xl opacity-0 scale-0 cursor-pointer"
+   style="will-change:transform">
+  <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/>
+  </svg>
+</a>
+
+<!-- ══════════ GSAP ANIMATIONS ══════════ -->
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const mm = gsap.matchMedia();
+
+// Page title reveal after fonts load
+document.fonts.ready.then(() => {
+  const split = new SplitType(".page-h1", { types: "words" });
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.from(split.words, {
+      y: 50, opacity: 0, duration: 0.7, stagger: 0.08,
+      ease: "power3.out", delay: 0.2
+    });
+  });
+});
+
+// FAQ accordion: GSAP-driven height animation
+document.addEventListener("alpine:init", () => {
+  document.querySelectorAll(".faq-answer").forEach(el => gsap.set(el, { height: 0, overflow: "hidden" }));
+});
+document.addEventListener("alpine:initialized", () => {
+  const faqRoot = document.querySelector("[x-data*='open: null']");
+  if (!faqRoot) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Alpine.effect(() => {
+    const open = Alpine.$data(faqRoot).open;
+    document.querySelectorAll(".faq-answer").forEach((el, i) => {
+      const isOpen = open === i + 1;
+      if (reduce) {
+        gsap.set(el, { height: isOpen ? "auto" : 0 });
+      } else if (isOpen) {
+        gsap.to(el, { height: "auto", duration: 0.35, ease: "power2.out" });
+      } else {
+        gsap.to(el, { height: 0, duration: 0.3, ease: "power2.in" });
+      }
+    });
+  });
+});
+
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+
+  // WA float spring entrance
+  gsap.to("#waFloat", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)", delay: 3 });
+
+  // Booking CTA mascot: idle float + gentle rotation
+  gsap.to("#ctaMascot", { y: -10, repeat: -1, yoyo: true, duration: 3.4, ease: "sine.inOut" });
+  gsap.to("#ctaMascot", { rotation: 3, repeat: -1, yoyo: true, duration: 2.5, ease: "sine.inOut", startAt: { rotation: -3 } });
+
+  // Timeline connector: draw on scroll
+  gsap.from("#tripLine", {
+    scaleX: 0, transformOrigin: "left center", ease: "none",
+    scrollTrigger: { trigger: "#tripTimeline", start: "top 75%", end: "top 35%", scrub: 1 }
+  });
+
+  // Timeline dots: pop in
+  gsap.from(".trip-dot", {
+    scale: 0.5, opacity: 0, stagger: 0.3, duration: 0.5, ease: "back.out(1.7)",
+    scrollTrigger: { trigger: "#tripTimeline", start: "top 70%", toggleActions: "play none none none" }
+  });
+
+  // Walking mascot in footer
+  const wm = document.getElementById("walkMascot");
+  if (wm) {
+    const walk = () => {
+      gsap.fromTo(wm, { x: -80 }, { x: window.innerWidth + 80, duration: 14, ease: "none", onComplete: walk });
+    };
+    walk();
+    gsap.to(wm, { y: -4, repeat: -1, yoyo: true, duration: 0.42, ease: "sine.inOut" });
+  }
+
+  // Scroll reveals
+  gsap.utils.toArray(".rv").forEach(el => {
+    const delay = parseFloat(el.dataset.delay || 0);
+    gsap.from(el, {
+      y: 36, opacity: 0, duration: 0.8, ease: "power2.out", delay,
+      scrollTrigger: { trigger: el, start: "top 82%", toggleActions: "play none none none" }
+    });
+  });
+
+  // Stagger groups
+  gsap.utils.toArray(".stagger-grid").forEach(grid => {
+    gsap.from(grid.querySelectorAll(".stagger-item"), {
+      y: 28, opacity: 0, stagger: 0.1, duration: 0.65,
+      ease: "power2.out",
+      scrollTrigger: { trigger: grid, start: "top 80%", toggleActions: "play none none none" }
+    });
+  });
+
+});
+
+window.addEventListener("load", () => {
+  ScrollTrigger.refresh();
+}, { once: true });
+</script>
+</body>
+</html>

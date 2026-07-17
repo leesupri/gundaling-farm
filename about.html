@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story | Gundaling Farm Est. 2005 · Berastagi, North Sumatra</title>
+<meta name="description" content="The story of Gundaling Farm: a fertilizer plan that became a Holstein dairy, artisan cheese room and farm restaurant in the Berastagi highlands. Est. 2005.">
+<link rel="alternate" hreflang="en" href="https://gundalingfarm.com/about.html">
+<link rel="alternate" hreflang="id" href="https://gundalingfarm.com/id/tentang-kami.html">
+<link rel="icon" type="image/png" href="cow_mascot.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      farm: { 50:'#f0f7ef',100:'#d8ecda',200:'#b3d9b7',300:'#82be89',
+              400:'#4a9c56',500:'#2C5F2D',600:'#1E4B1F',700:'#1E2F1C',
+              800:'#162318',900:'#0e1810' },
+      earth: { 50:'#fdf8f3',100:'#f9f1e7',200:'#F9F6EF',300:'#E6D5B8',
+               400:'#c4a882',500:'#a0845e',600:'#7B4B2D',700:'#5c3620' },
+      gold:'#F5C542', amber:'#E8943A',
+    },
+    fontFamily: {
+      display:['"Playfair Display"','Georgia','serif'],
+      body:['Nunito','sans-serif'],
+    },
+  }}
+}
+</script>
+
+<!-- Alpine.js (Intersect plugin MUST load before Alpine) -->
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<!-- GSAP + ScrollTrigger + SplitType -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  [x-cloak] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    #waFloat { opacity: 1 !important; transform: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="font-body bg-earth-200 text-farm-900">
+
+<!-- ══════════ NAVIGATION ══════════ -->
+<nav
+  x-data="{
+    scrolled: false,
+    open: false,
+    init() {
+      window.addEventListener('scroll', () => { this.scrolled = window.scrollY > 60 }, { passive: true })
+    }
+  }"
+  :class="scrolled ? 'bg-farm-900/95 backdrop-blur-md shadow-lg py-3' : 'bg-transparent py-5'"
+  class="fixed top-0 inset-x-0 z-50 transition-all duration-300 px-6 lg:px-12 flex items-center justify-between"
+  aria-label="Main"
+>
+  <a href="index.html" aria-label="Gundaling Farm home">
+    <img src="logo_gundaling.png" alt="Gundaling Farm" class="h-12 w-auto brightness-0 invert">
+  </a>
+
+  <ul class="hidden lg:flex items-center gap-8 list-none">
+    <li><a href="index.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">Home</a></li>
+    <li><a href="products.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">Products</a></li>
+    <li><a href="farm-experience.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">Farm Experience</a></li>
+    <li><a href="about.html" class="font-body font-bold text-sm tracking-wide uppercase text-white border-b-2 border-gold pb-0.5 transition-colors">About</a></li>
+    <li><a href="contact.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">Contact</a></li>
+    <li class="flex items-center gap-1 text-white/50 text-sm font-body">
+      <a href="about.html" class="font-bold text-white">EN</a>
+      <span>/</span>
+      <a href="id/tentang-kami.html" class="hover:text-white transition-colors">ID</a>
+    </li>
+    <li>
+      <a href="https://gundalingfarmstead.com" target="_blank" rel="noopener"
+         class="text-sm font-bold text-amber hover:text-gold transition-colors">🍽️ Farmstead Restaurant ↗</a>
+    </li>
+    <li>
+      <a href="https://wa.me/6281234567890?text=Hi+Gundaling+Farm%2C+I%27d+like+to+book+a+field+trip"
+         target="_blank" rel="noopener"
+         class="bg-gold text-farm-900 font-body font-extrabold text-sm px-5 py-2 rounded-full hover:bg-amber transition-all cursor-pointer">
+        Book a Field Trip
+      </a>
+    </li>
+  </ul>
+
+  <button class="lg:hidden text-white p-2 cursor-pointer" @click="open = !open" aria-label="Toggle menu">
+    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path x-show="!open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      <path x-show="open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+  </button>
+
+  <div x-show="open" x-transition x-cloak
+       class="fixed inset-0 z-40 bg-farm-900/95 flex flex-col items-center justify-center gap-8 lg:hidden">
+    <a href="index.html" @click="open=false" class="text-white text-2xl font-display">Home</a>
+    <a href="products.html" @click="open=false" class="text-white text-2xl font-display">Products</a>
+    <a href="farm-experience.html" @click="open=false" class="text-white text-2xl font-display">Farm Experience</a>
+    <a href="about.html" @click="open=false" class="text-white text-2xl font-display">About</a>
+    <a href="contact.html" @click="open=false" class="text-white text-2xl font-display">Contact</a>
+    <div class="flex gap-4 text-white/60 font-body">
+      <a href="about.html" class="text-white font-bold">EN</a>
+      <span>/</span>
+      <a href="id/tentang-kami.html" @click="open=false" class="hover:text-white">ID</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ PAGE HERO ══════════ -->
+<header class="relative h-[65vh] min-h-[460px] flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('supriadi-lee-pims-9_orig.jpg')"></div>
+  <div class="absolute inset-0 bg-farm-900/60"></div>
+  <div class="relative z-10 text-center px-6">
+    <nav aria-label="Breadcrumb" class="rv mb-4">
+      <ol class="flex items-center justify-center gap-2 font-body text-sm text-white/60 list-none">
+        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+        <li aria-hidden="true">→</li>
+        <li class="text-white/90" aria-current="page">About</li>
+      </ol>
+    </nav>
+    <h1 class="page-h1 font-display text-white font-bold mb-4" style="font-size:clamp(2.4rem,5vw,3rem)">Our Story</h1>
+    <p class="rv font-body text-white/70 text-lg" data-delay="0.15">Est. 2005 · Berastagi, North Sumatra</p>
+  </div>
+</header>
+
+<!-- ══════════ TIMELINE ══════════ -->
+<section class="bg-earth-200 py-24">
+  <div class="max-w-6xl mx-auto px-6 lg:px-12">
+    <p class="rv text-farm-500 font-body font-bold tracking-widest uppercase mb-2 text-center" style="font-size:0.7rem">Milestones</p>
+    <h2 class="rv font-display text-farm-600 font-bold text-center mb-16" style="font-size:clamp(2rem,4vw,2.6rem)" data-delay="0.1">
+      Twenty years in the highlands
+    </h2>
+
+    <div id="storyTimeline" class="relative">
+      <!-- Connector line (desktop) -->
+      <div class="hidden md:block absolute top-7 left-[12%] right-[12%] h-0.5 bg-farm-300 origin-left" id="storyLine"></div>
+      <!-- Connector line (mobile) -->
+      <div class="md:hidden absolute top-4 bottom-4 left-7 w-0.5 bg-farm-300" aria-hidden="true"></div>
+
+      <div class="stagger-grid grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6 relative">
+        <div class="stagger-item flex md:flex-col items-start md:items-center gap-5 md:gap-0 md:text-center">
+          <div class="story-dot relative z-10 flex-none w-14 h-14 rounded-full bg-gold flex items-center justify-center font-display font-bold text-farm-900">2005</div>
+          <p class="font-body text-earth-600 text-sm leading-relaxed md:mt-5">Farm established in the hills above Berastagi.</p>
+        </div>
+        <div class="stagger-item flex md:flex-col items-start md:items-center gap-5 md:gap-0 md:text-center">
+          <div class="story-dot relative z-10 flex-none w-14 h-14 rounded-full bg-gold flex items-center justify-center font-display font-bold text-farm-900">2018</div>
+          <p class="font-body text-earth-600 text-sm leading-relaxed md:mt-5">Cheese production begins. First Tomme aged on-site.</p>
+        </div>
+        <div class="stagger-item flex md:flex-col items-start md:items-center gap-5 md:gap-0 md:text-center">
+          <div class="story-dot relative z-10 flex-none w-14 h-14 rounded-full bg-gold flex items-center justify-center font-display font-bold text-farm-900">2019</div>
+          <p class="font-body text-earth-600 text-sm leading-relaxed md:mt-5">Gundaling Farmstead Restaurant opens.</p>
+        </div>
+        <div class="stagger-item flex md:flex-col items-start md:items-center gap-5 md:gap-0 md:text-center">
+          <div class="story-dot relative z-10 flex-none w-14 h-14 rounded-full bg-gold flex items-center justify-center font-display font-bold text-farm-900">Now</div>
+          <p class="font-body text-earth-600 text-sm leading-relaxed md:mt-5">Working farm + restaurant + agritourism destination.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOUNDER STORY ══════════ -->
+<section class="bg-farm-800 py-24">
+  <div class="max-w-3xl mx-auto px-6 lg:px-12">
+    <p class="rv text-gold font-body font-bold tracking-widest uppercase mb-3 text-center" style="font-size:0.7rem">The Beginning</p>
+    <h2 class="rv font-display text-white font-bold text-center mb-10" data-delay="0.1" style="font-size:clamp(2rem,4vw,2.6rem)">
+      A Journey That Started with Fertilizer
+    </h2>
+    <div class="space-y-6 font-body text-white/65 leading-relaxed">
+      <p class="rv">
+        When Andreas returned to Tanah Karo from Jakarta, dairy was the last thing on his mind.
+        The plan was a fertilizer business, and the cows were bought for one reason: manure.
+      </p>
+      <p class="rv" data-delay="0.1">
+        But in the cool air of the highlands, the cows thrived. The milk they gave was
+        exceptional, richer than anything on the market. The plan changed on its own.
+      </p>
+      <p class="rv" data-delay="0.15">
+        The fertilizer business became a dairy. The dairy became a cheese room.
+        The cheese room became a restaurant. Today the whole farm feeds one story:
+        from grass, to cow, to table.
+      </p>
+    </div>
+
+    <!-- Quote block -->
+    <figure id="founderQuote" class="relative mt-14 text-center px-6">
+      <svg class="absolute -top-8 left-0 w-16 h-16 text-farm-400 opacity-40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/>
+      </svg>
+      <blockquote class="font-display italic text-white/90 leading-relaxed" style="font-size:1.5rem">
+        “We did not plan to become a restaurant. The cows planned it for us.”
+      </blockquote>
+    </figure>
+  </div>
+</section>
+
+<!-- ══════════ MASCOT + SPEECH ══════════ -->
+<section class="bg-earth-200 py-16 text-center">
+  <div class="max-w-xl mx-auto px-6"
+       x-data="{show:false}" x-intersect.once="setTimeout(()=>show=true,800)">
+    <div class="relative inline-block mb-5">
+      <img id="prideMascot" src="cow_mascot.png" alt="Gundaling Farm cow mascot"
+           loading="lazy" class="h-48 w-auto mx-auto">
+      <div x-show="show" x-cloak
+           x-transition:enter="transition ease-out duration-300"
+           x-transition:enter-start="opacity-0 scale-90"
+           x-transition:enter-end="opacity-100 scale-100"
+           class="absolute -top-2 left-full -ml-6 bg-white border-2 border-gold rounded-2xl rounded-bl-none px-4 py-2 shadow-lg">
+        <p class="font-body font-extrabold text-farm-800 text-sm whitespace-nowrap">Every drop of milk is our pride! 🥛</p>
+      </div>
+    </div>
+    <p class="rv font-body text-earth-500 font-bold tracking-wide">Friendly · Fresh · Farm to Table · Made with Love</p>
+  </div>
+</section>
+
+<!-- ══════════ VALUES ══════════ -->
+<section class="bg-earth-200 pb-20">
+  <div class="max-w-6xl mx-auto px-6 lg:px-12">
+    <div class="stagger-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="stagger-item bg-white rounded-2xl border border-earth-300/60 p-7 text-center">
+        <svg class="w-10 h-10 text-farm-500 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z"/>
+        </svg>
+        <h3 class="font-display font-bold text-farm-800 text-lg mb-2">Fresh</h3>
+        <p class="font-body text-earth-600 text-sm leading-relaxed">Milked, made and sold the same day, right here on the farm.</p>
+      </div>
+      <div class="stagger-item bg-white rounded-2xl border border-earth-300/60 p-7 text-center">
+        <svg class="w-10 h-10 text-farm-500 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+        </svg>
+        <h3 class="font-display font-bold text-farm-800 text-lg mb-2">Quality</h3>
+        <p class="font-body text-earth-600 text-sm leading-relaxed">Small batches, careful aging, and a herd we know by name.</p>
+      </div>
+      <div class="stagger-item bg-white rounded-2xl border border-earth-300/60 p-7 text-center">
+        <svg class="w-10 h-10 text-farm-500 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12.75 3.03v.568c0 .334.148.65.405.864l1.068.89c.442.369.535 1.01.216 1.49l-.51.766a2.25 2.25 0 01-1.161.886l-.143.048a1.107 1.107 0 00-.57 1.664c.369.555.169 1.307-.427 1.605L9 13.125l.423 1.059a.956.956 0 01-1.652.928l-.679-.906a1.125 1.125 0 00-1.906.172L4.5 15.75l-.612.153M12.75 3.031a9 9 0 00-8.862 12.872M12.75 3.031a9 9 0 016.69 14.036m0 0l-.177-.529A2.25 2.25 0 0017.128 15H16.5l-.324-.324a1.453 1.453 0 00-2.328.377l-.036.073a1.586 1.586 0 01-.982.816l-.99.282c-.55.157-.894.702-.8 1.267l.073.438c.08.474.49.821.97.821.846 0 1.598.542 1.865 1.345l.215.643m5.276-3.67a9.012 9.012 0 01-5.276 3.67m0 0a9 9 0 01-10.275-4.835M15.75 9c0 .896-.393 1.7-1.016 2.25"/>
+        </svg>
+        <h3 class="font-display font-bold text-farm-800 text-lg mb-2">Natural</h3>
+        <p class="font-body text-earth-600 text-sm leading-relaxed">No hormones and no shortcuts. Just grass, cool air and time.</p>
+      </div>
+      <div class="stagger-item bg-white rounded-2xl border border-earth-300/60 p-7 text-center">
+        <svg class="w-10 h-10 text-farm-500 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+        </svg>
+        <h3 class="font-display font-bold text-farm-800 text-lg mb-2">Made With Love</h3>
+        <p class="font-body text-earth-600 text-sm leading-relaxed">A family farm where every product carries someone's name.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ RESTAURANT BRIDGE ══════════ -->
+<section id="bridge" class="relative py-24 overflow-hidden">
+  <div class="bridge-bg absolute inset-0 -bottom-20 bg-cover bg-center" style="background-image:url('DJI_0016-1.jpg')"></div>
+  <div class="absolute inset-0 bg-farm-900/65"></div>
+  <div class="relative z-10 max-w-2xl mx-auto px-6 text-center">
+    <p class="rv text-gold font-body font-bold tracking-widest uppercase mb-3" style="font-size:0.7rem">Our Sister</p>
+    <h2 class="rv font-display text-white font-bold leading-tight mb-5" data-delay="0.1" style="font-size:clamp(2.2rem,4.5vw,2.8rem)">
+      From our farm to our kitchen
+    </h2>
+    <p class="rv font-body text-white/70 leading-relaxed mb-9" data-delay="0.2">
+      Everything you have just read about ends up on a plate next door,
+      at Gundaling Farmstead Restaurant.
+    </p>
+    <div class="rv" data-delay="0.3">
+      <a href="https://gundalingfarmstead.com" target="_blank" rel="noopener"
+         class="inline-block bg-gold hover:bg-amber text-farm-900 font-body font-extrabold text-lg px-9 py-4 rounded-full transition-colors duration-200 cursor-pointer">
+        🍽️ Dine at Farmstead Restaurant →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="bg-farm-900 overflow-hidden">
+  <div class="relative h-20 bg-black/15 border-y border-white/[0.07] overflow-hidden">
+    <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-farm-400 via-farm-500 to-farm-400"></div>
+    <img id="walkMascot" src="cow_mascot.png" alt="" role="presentation" aria-hidden="true"
+         loading="lazy" class="absolute bottom-1.5 h-16 w-auto" style="left:-80px">
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 lg:px-12 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div class="lg:col-span-1">
+      <img src="logo_gundaling.png" alt="Gundaling Farm" loading="lazy" class="h-14 w-auto brightness-0 invert opacity-85 mb-4">
+      <p class="font-body text-sm text-white/50 leading-relaxed max-w-[260px]">
+        Fresh Holstein dairy, artisan cheese, and agritourism
+        in the highlands of Berastagi, North Sumatra. Est. 2005.
+      </p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-farm-700/30 border border-farm-500/30 text-farm-300">🌱 Organic</span>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-gold/10 border border-gold/20 text-gold">⭐ Est. 2005</span>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber/10 border border-amber/20 text-amber">🐄 Holstein</span>
+      </div>
+    </div>
+
+    <div>
+      <h5 class="font-body font-extrabold text-xs tracking-widest uppercase text-gold mb-4">The Farm</h5>
+      <ul class="space-y-2.5 list-none">
+        <li><a href="products.html" class="font-body text-sm text-white/50 hover:text-white transition-colors">Products</a></li>
+        <li><a href="farm-experience.html" class="font-body text-sm text-white/50 hover:text-white transition-colors">Farm Experience</a></li>
+        <li><a href="farm-experience.html#fieldtrip" class="font-body text-sm text-white/50 hover:text-white transition-colors">Field Trips</a></li>
+        <li><a href="about.html" class="font-body text-sm text-white/50 hover:text-white transition-colors">Our Story</a></li>
+        <li><a href="contact.html" class="font-body text-sm text-white/50 hover:text-white transition-colors">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5 class="font-body font-extrabold text-xs tracking-widest uppercase text-gold mb-4">Our Products</h5>
+      <ul class="space-y-2.5 list-none">
+        <li><a href="products.html#milk" class="font-body text-sm text-white/50 hover:text-white transition-colors">Fresh Milk</a></li>
+        <li><a href="products.html#flavour" class="font-body text-sm text-white/50 hover:text-white transition-colors">Flavour Milk</a></li>
+        <li><a href="products.html#yogurt" class="font-body text-sm text-white/50 hover:text-white transition-colors">Yogurt Drink</a></li>
+        <li><a href="products.html#gelato" class="font-body text-sm text-white/50 hover:text-white transition-colors">Farm Gelato</a></li>
+        <li><a href="products.html#cheese" class="font-body text-sm text-white/50 hover:text-white transition-colors">Artisan Cheese</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5 class="font-body font-extrabold text-xs tracking-widest uppercase text-gold mb-4">Find Us</h5>
+      <div class="space-y-3">
+        <p class="font-body text-sm text-white/50 leading-relaxed">📍 Jl. Jamin Ginting, Desa Jaranguda,<br>Berastagi 22158, North Sumatra</p>
+        <p class="font-body text-sm text-white/50">🕐 09:00–17:00 Daily</p>
+        <p class="font-body text-sm text-white/50">📞 +62 812-3456-7890</p>
+        <p class="font-body text-sm text-white/50">✉️ info@gundalingfarm.com</p>
+        <a href="https://gundalingfarmstead.com" target="_blank" rel="noopener"
+           class="block font-body font-bold text-sm text-amber hover:text-gold transition-colors mt-2">
+          🍽️ Dine at Farmstead Restaurant →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-white/[0.07] max-w-6xl mx-auto px-6 lg:px-12 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+    <p class="font-body text-xs text-white/25">© 2025 Gundaling Farm · PT. Putra Indo Mandiri Sejahtera</p>
+    <div class="flex gap-4">
+      <a href="https://pimsgundaling.com" target="_blank" rel="noopener" class="font-body text-xs text-white/25 hover:text-white/50 transition-colors">pimsgundaling.com</a>
+      <a href="https://gundalingfarmstead.com" target="_blank" rel="noopener" class="font-body text-xs text-white/25 hover:text-white/50 transition-colors">gundalingfarmstead.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/6281234567890?text=Hi+Gundaling+Farm%2C+saya+tertarik+dengan+produk+%2F+kunjungan+farm"
+   target="_blank" rel="noopener" id="waFloat" aria-label="Chat on WhatsApp"
+   class="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-xl opacity-0 scale-0 cursor-pointer"
+   style="will-change:transform">
+  <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/>
+  </svg>
+</a>
+
+<!-- ══════════ GSAP ANIMATIONS ══════════ -->
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const mm = gsap.matchMedia();
+
+// Page title reveal after fonts load
+document.fonts.ready.then(() => {
+  const split = new SplitType(".page-h1", { types: "words" });
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.from(split.words, {
+      y: 50, opacity: 0, duration: 0.7, stagger: 0.08,
+      ease: "power3.out", delay: 0.2
+    });
+  });
+});
+
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+
+  // WA float spring entrance
+  gsap.to("#waFloat", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)", delay: 3 });
+
+  // Timeline connector: draw on scroll (desktop)
+  gsap.from("#storyLine", {
+    scaleX: 0, transformOrigin: "left center", ease: "none",
+    scrollTrigger: { trigger: "#storyTimeline", start: "top 75%", end: "top 35%", scrub: 1 }
+  });
+
+  // Timeline dots: pop in
+  gsap.from(".story-dot", {
+    scale: 0, opacity: 0, stagger: 0.35, duration: 0.5, ease: "back.out(1.7)",
+    scrollTrigger: { trigger: "#storyTimeline", start: "top 70%", toggleActions: "play none none none" }
+  });
+
+  // Founder quote: fade up + scale
+  gsap.from("#founderQuote", {
+    opacity: 0, scale: 0.8, y: 30, duration: 0.9, ease: "power2.out",
+    scrollTrigger: { trigger: "#founderQuote", start: "top 80%", toggleActions: "play none none none" }
+  });
+
+  // Pride mascot: idle float
+  gsap.to("#prideMascot", { y: -10, repeat: -1, yoyo: true, duration: 3.4, ease: "sine.inOut" });
+
+  // Walking mascot in footer
+  const wm = document.getElementById("walkMascot");
+  if (wm) {
+    const walk = () => {
+      gsap.fromTo(wm, { x: -80 }, { x: window.innerWidth + 80, duration: 14, ease: "none", onComplete: walk });
+    };
+    walk();
+    gsap.to(wm, { y: -4, repeat: -1, yoyo: true, duration: 0.42, ease: "sine.inOut" });
+  }
+
+  // Scroll reveals
+  gsap.utils.toArray(".rv").forEach(el => {
+    const delay = parseFloat(el.dataset.delay || 0);
+    gsap.from(el, {
+      y: 36, opacity: 0, duration: 0.8, ease: "power2.out", delay,
+      scrollTrigger: { trigger: el, start: "top 82%", toggleActions: "play none none none" }
+    });
+  });
+
+  // Stagger groups
+  gsap.utils.toArray(".stagger-grid").forEach(grid => {
+    gsap.from(grid.querySelectorAll(".stagger-item"), {
+      y: 28, opacity: 0, stagger: 0.1, duration: 0.65,
+      ease: "power2.out",
+      scrollTrigger: { trigger: grid, start: "top 80%", toggleActions: "play none none none" }
+    });
+  });
+
+  // Bridge parallax
+  gsap.to(".bridge-bg", {
+    y: "15%", ease: "none",
+    scrollTrigger: { trigger: "#bridge", start: "top bottom", end: "bottom top", scrub: true }
+  });
+
+});
+
+window.addEventListener("load", () => {
+  ScrollTrigger.refresh();
+}, { once: true });
+</script>
+</body>
+</html>
