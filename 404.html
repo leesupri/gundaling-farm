@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found · Gundaling Farm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body {
+      background: #0e1810;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      color: #FFF7ED;
+      text-align: center;
+      padding: 2rem;
+    }
+    .logo { height: 48px; filter: brightness(0) invert(1); opacity: 0.8; margin-bottom: 2rem; }
+    .mascot { height: 200px; width: auto; margin-bottom: 1.5rem;
+      animation: float 3.6s ease-in-out infinite; }
+    @keyframes float {
+      0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mascot { animation: none; }
+    }
+    .code { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: #F5C542; margin-bottom: 0.75rem; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2rem;
+      color: #FFF7ED; margin-bottom: 0.75rem; }
+    p { font-size: 0.95rem; color: rgba(255,247,237,0.55);
+      max-width: 400px; margin: 0 auto 2rem; line-height: 1.7; }
+    .btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-g { background: #2C5F2D; color: #FFF7ED; padding: 0.75rem 1.8rem;
+      border-radius: 50px; text-decoration: none; font-weight: 700;
+      font-size: 0.9rem; transition: background 0.2s; }
+    .btn-g:hover { background: #1E4B1F; }
+    .btn-o { background: transparent; color: #FFF7ED; padding: 0.75rem 1.8rem;
+      border-radius: 50px; text-decoration: none; font-weight: 700;
+      font-size: 0.9rem; border: 1.5px solid rgba(255,247,237,0.3); }
+    .btn-o:hover { border-color: #FFF7ED; }
+  </style>
+</head>
+<body>
+  <img src="logo_gundaling.png" alt="Gundaling Farm" class="logo"
+       onerror="this.style.display='none'">
+  <img src="cow_mascot.png" alt="" class="mascot" role="presentation"
+       onerror="this.style.display='none'">
+  <div class="code">404</div>
+  <h1>This pasture doesn't exist.</h1>
+  <p>The page you're looking for has wandered off into the highland fields. Let's get you back on track.</p>
+  <div class="btns">
+    <a href="index.html" class="btn-g">🏡 Home</a>
+    <a href="products.html" class="btn-g">🧀 Products</a>
+    <a href="https://wa.me/6281269669280" class="btn-o" target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+</body>
+</html>

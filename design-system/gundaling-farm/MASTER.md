@@ -28,9 +28,9 @@ Sister:      gundalingfarmstead.com (restaurant — cross-link everywhere)
 Company:     PT. Putra Indo Mandiri Sejahtera
 Address:     Jl. Jamin Ginting, Desa Jaranguda, Simpang Pelawi,
              Kabupaten Karo, Berastagi 22158, North Sumatra, Indonesia
-Phone:       +62 812-3456-7890 (placeholder — update before go-live)
+Phone:       +62 812-6966-9280 (placeholder — update before go-live)
 Email:       info@gundalingfarm.com
-WA:          https://wa.me/6281234567890
+WA:          https://wa.me/6281269669280
 Hours:       Farm Shop 09:00–17:00 daily
 Primary:     English
 Secondary:   Indonesian (static copies in /id/ subfolder)
@@ -260,7 +260,7 @@ Alpine.js pattern — transparent → solid on scroll:
 
     <!-- CTA -->
     <li>
-      <a href="https://wa.me/6281234567890?text=Hi+Gundaling+Farm%2C+I%27d+like+to+book+a+field+trip"
+      <a href="https://wa.me/6281269669280?text=Hi+Gundaling+Farm%2C+I%27d+like+to+book+a+field+trip"
          target="_blank" rel="noopener"
          class="bg-gold text-farm-900 font-body font-800 text-sm
                 px-5 py-2 rounded-full hover:bg-amber transition-all">
@@ -388,7 +388,7 @@ SHARED FOOTER (identical on all pages)
           Berastagi 22158, North Sumatra
         </p>
         <p class="font-body text-sm text-white/50">🕐 09:00–17:00 Daily</p>
-        <p class="font-body text-sm text-white/50">📞 +62 812-3456-7890</p>
+        <p class="font-body text-sm text-white/50">📞 +62 812-6966-9280</p>
         <p class="font-body text-sm text-white/50">✉️ info@gundalingfarm.com</p>
         <a href="https://gundalingfarmstead.com" target="_blank" rel="noopener"
            class="block font-body font-700 text-sm text-amber hover:text-gold transition-colors mt-2">
@@ -412,7 +412,7 @@ SHARED FOOTER (identical on all pages)
 </footer>
 
 <!-- WhatsApp float -->
-<a href="https://wa.me/6281234567890?text=Hi+Gundaling+Farm%2C+saya+tertarik+dengan+produk+%2F+kunjungan+farm"
+<a href="https://wa.me/6281269669280?text=Hi+Gundaling+Farm%2C+saya+tertarik+dengan+produk+%2F+kunjungan+farm"
    target="_blank" rel="noopener"
    id="waFloat" aria-label="Chat on WhatsApp"
    class="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-full bg-[#25D366]
@@ -945,7 +945,7 @@ SEO:
     [💬 Chat on WhatsApp ↗] (large, farm-500 bg, Nunito font-800)
     📍 Jl. Jamin Ginting, Desa Jaranguda, Berastagi 22158
     🕐 Farm Shop: 09:00–17:00 daily
-    📞 +62 812-3456-7890
+    📞 +62 812-6966-9280
     ✉️ info@gundalingfarm.com
     Instagram: @gundaling_farmstead
 
@@ -1126,7 +1126,7 @@ app assets fail to load.
   <div class="btns">
     <a href="index.html" class="btn-g">🏡 Home</a>
     <a href="products.html" class="btn-g">🧀 Products</a>
-    <a href="https://wa.me/6281234567890" class="btn-o" target="_blank">💬 WhatsApp</a>
+    <a href="https://wa.me/6281269669280" class="btn-o" target="_blank">💬 WhatsApp</a>
   </div>
 </body>
 </html>
@@ -1220,7 +1220,7 @@ SCHEMA.ORG JSON-LD (index.html only — inside <head>)
   "description": "Holstein dairy farm producing fresh milk, artisan cheese, yogurt and gelato in Berastagi, North Sumatra. Field trips and agritourism available.",
   "url": "https://gundalingfarm.com",
   "logo": "https://gundalingfarm.com/logo_gundaling.png",
-  "telephone": "+6281234567890",
+  "telephone": "+6281269669280",
   "email": "info@gundalingfarm.com",
   "address": {
     "@type": "PostalAddress",
