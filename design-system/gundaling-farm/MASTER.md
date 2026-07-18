@@ -29,7 +29,7 @@ Company:     PT. Putra Indo Mandiri Sejahtera
 Address:     Jl. Jamin Ginting, Desa Jaranguda, Simpang Pelawi,
              Kabupaten Karo, Berastagi 22158, North Sumatra, Indonesia
 Phone:       +62 812-6966-9280 (placeholder — update before go-live)
-Email:       info@gundalingfarm.com
+Email:       info@pimsgundaling.com
 WA:          https://wa.me/6281269669280
 Hours:       Farm Shop 09:00–17:00 daily
 Primary:     English
@@ -252,7 +252,7 @@ Alpine.js pattern — transparent → solid on scroll:
 
     <!-- Sister site link -->
     <li>
-      <a href="https://gundalingfarmstead.com" target="_blank" rel="noopener"
+      <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener"
          class="text-sm font-700 text-amber hover:text-gold transition-colors">
         🍽️ Farmstead Restaurant ↗
       </a>
@@ -389,8 +389,8 @@ SHARED FOOTER (identical on all pages)
         </p>
         <p class="font-body text-sm text-white/50">🕐 09:00–17:00 Daily</p>
         <p class="font-body text-sm text-white/50">📞 +62 812-6966-9280</p>
-        <p class="font-body text-sm text-white/50">✉️ info@gundalingfarm.com</p>
-        <a href="https://gundalingfarmstead.com" target="_blank" rel="noopener"
+        <p class="font-body text-sm text-white/50">✉️ info@pimsgundaling.com</p>
+        <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener"
            class="block font-body font-700 text-sm text-amber hover:text-gold transition-colors mt-2">
           🍽️ Dine at Farmstead Restaurant →
         </a>
@@ -406,7 +406,7 @@ SHARED FOOTER (identical on all pages)
     </p>
     <div class="flex gap-4">
       <a href="https://pimsgundaling.com" class="font-body text-xs text-white/25 hover:text-white/50 transition-colors">pimsgundaling.com</a>
-      <a href="https://gundalingfarmstead.com" class="font-body text-xs text-white/25 hover:text-white/50 transition-colors">gundalingfarmstead.com</a>
+      <a href="http://127.0.0.1:8000/" class="font-body text-xs text-white/25 hover:text-white/50 transition-colors">gundalingfarmstead.com</a>
     </div>
   </div>
 </footer>
@@ -689,7 +689,7 @@ SEO:
       Every dish at Gundaling Farmstead Restaurant starts here.
       Farm to fork — metres apart.
     [🍽️ Visit Farmstead Restaurant ↗] (large gold pill)
-      → https://gundalingfarmstead.com target="_blank" rel="noopener"
+      → http://127.0.0.1:8000/ target="_blank" rel="noopener"
 
 ─── SECTION 6: TESTIMONIAL ──────────────────────────────────────────
   bg: farm-500, py-16, text-center
@@ -946,7 +946,7 @@ SEO:
     📍 Jl. Jamin Ginting, Desa Jaranguda, Berastagi 22158
     🕐 Farm Shop: 09:00–17:00 daily
     📞 +62 812-6966-9280
-    ✉️ info@gundalingfarm.com
+    ✉️ info@pimsgundaling.com
     Instagram: @gundaling_farmstead
 
     OpenStreetMap embed (no API key needed):
@@ -1046,7 +1046,7 @@ $subject = htmlspecialchars($subject, ENT_QUOTES, 'UTF-8');
 $message = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
 
 // Send
-$to      = 'info@gundalingfarm.com';
+$to      = 'info@pimsgundaling.com';
 $subLine = "Gundaling Farm Enquiry: {$subject} — from {$name}";
 $body    = "Name: {$name}\nEmail: {$email}\nSubject: {$subject}\n\n{$message}";
 $headers = implode("\r\n", [
@@ -1221,7 +1221,7 @@ SCHEMA.ORG JSON-LD (index.html only — inside <head>)
   "url": "https://gundalingfarm.com",
   "logo": "https://gundalingfarm.com/logo_gundaling.png",
   "telephone": "+6281269669280",
-  "email": "info@gundalingfarm.com",
+  "email": "info@pimsgundaling.com",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Jl. Jamin Ginting, Desa Jaranguda, Simpang Pelawi",
@@ -1242,7 +1242,7 @@ SCHEMA.ORG JSON-LD (index.html only — inside <head>)
     "closes": "17:00"
   }],
   "sameAs": [
-    "https://gundalingfarmstead.com",
+    "http://127.0.0.1:8000/",
     "https://pimsgundaling.com"
   ]
 }

@@ -40,7 +40,7 @@ $subject = htmlspecialchars($subject, ENT_QUOTES, 'UTF-8');
 $message = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
 
 // Send
-$to      = 'info@gundalingfarm.com';
+$to      = 'info@pimsgundaling.com';
 $subLine = "Gundaling Farm Enquiry: {$subject} — from {$name}";
 $body    = "Name: {$name}\nEmail: {$email}\nSubject: {$subject}\n\n{$message}";
 $headers = implode("\r\n", [
