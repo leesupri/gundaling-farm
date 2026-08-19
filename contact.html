@@ -56,6 +56,36 @@ tailwind.config = {
 <body class="font-body bg-earth-200 text-farm-900">
 
 <!-- ══════════ NAVIGATION ══════════ -->
+<!-- NAV:START -->
+<style>
+  /* Nav link hover underline — sweeps in from whichever edge the cursor
+     entered, and back out toward whichever edge it left from. Only on
+     inactive links (the active link already shows a static underline via
+     border-bottom). gfSweep() below sets --underline-origin per link. */
+  .nav-link-ltr { position: relative; }
+  .nav-link-ltr::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    height: 2px;
+    width: 100%;
+    background-color: #F5C542;
+    transform: scaleX(0);
+    transform-origin: var(--underline-origin, left);
+    transition: transform 0.25s ease;
+  }
+  .nav-link-ltr:hover::before {
+    transform: scaleX(1);
+  }
+</style>
+<script>
+  window.gfSweep = function (el, evt) {
+    var rect = el.getBoundingClientRect();
+    var fromLeft = (evt.clientX - rect.left) < rect.width / 2;
+    el.style.setProperty('--underline-origin', fromLeft ? 'left' : 'right');
+  };
+</script>
 <nav
   x-data="{
     scrolled: false,
@@ -73,18 +103,18 @@ tailwind.config = {
   </a>
 
   <ul class="hidden lg:flex items-center gap-8 list-none">
-    <li><a href="index.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">Home</a></li>
-    <li><a href="products.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">Products</a></li>
-    <li><a href="farm-experience.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">Farm Experience</a></li>
-    <li><a href="about.html" class="font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors">About</a></li>
+    <li><a href="index.html" class="nav-link-ltr font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors" @mouseenter="gfSweep($el, $event)" @mouseleave="gfSweep($el, $event)">Home</a></li>
+    <li><a href="products.html" class="nav-link-ltr font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors" @mouseenter="gfSweep($el, $event)" @mouseleave="gfSweep($el, $event)">Products</a></li>
+    <li><a href="farm-experience.html" class="nav-link-ltr font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors" @mouseenter="gfSweep($el, $event)" @mouseleave="gfSweep($el, $event)">Farm Experience</a></li>
+    <li><a href="about.html" class="nav-link-ltr font-body font-bold text-sm tracking-wide uppercase text-white/80 hover:text-white transition-colors" @mouseenter="gfSweep($el, $event)" @mouseleave="gfSweep($el, $event)">About</a></li>
     <li><a href="contact.html" class="font-body font-bold text-sm tracking-wide uppercase text-white border-b-2 border-gold pb-0.5 transition-colors">Contact</a></li>
     <li class="flex items-center gap-1 text-white/50 text-sm font-body">
-      <a href="contact.html" class="font-bold text-white">EN</a>
+      <a href="contact.html" class="font-bold text-white border-b-2 border-gold pb-0.5">EN</a>
       <span>/</span>
-      <a href="id/kontak.html" class="hover:text-white transition-colors">ID</a>
+      <a href="id/kontak.html" class="nav-link-ltr hover:text-white transition-colors" @mouseenter="gfSweep($el, $event)" @mouseleave="gfSweep($el, $event)">ID</a>
     </li>
     <li>
-      <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener"
+      <a href="https://nutten-scheduling-skirts-outline.trycloudflare.com/" target="_blank" rel="noopener"
          class="text-sm font-bold text-amber hover:text-gold transition-colors">🍽️ Farmstead Restaurant ↗</a>
     </li>
     <li>
@@ -103,6 +133,7 @@ tailwind.config = {
     </svg>
   </button>
 
+  <!-- Mobile overlay menu -->
   <div x-show="open" x-transition x-cloak
        class="fixed inset-0 z-40 bg-farm-900/95 flex flex-col items-center justify-center gap-8 lg:hidden">
     <a href="index.html" @click="open=false" class="text-white text-2xl font-display">Home</a>
@@ -117,6 +148,7 @@ tailwind.config = {
     </div>
   </div>
 </nav>
+<!-- NAV:END -->
 
 <!-- ══════════ PAGE HERO ══════════ -->
 <header class="bg-farm-800 pt-40 pb-24 text-center px-6">
@@ -295,6 +327,8 @@ tailwind.config = {
 
 <!-- ══════════ FOOTER ══════════ -->
 <footer class="bg-farm-900 overflow-hidden">
+
+  <!-- Walking mascot strip -->
   <div class="relative h-20 bg-black/15 border-y border-white/[0.07] overflow-hidden">
     <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-farm-400 via-farm-500 to-farm-400"></div>
     <img id="walkMascot" src="cow_mascot.png" alt="" role="presentation" aria-hidden="true"
@@ -344,7 +378,7 @@ tailwind.config = {
         <p class="font-body text-sm text-white/50">🕐 09:00–17:00 Daily</p>
         <p class="font-body text-sm text-white/50">📞 +62 812-6966-9280</p>
         <p class="font-body text-sm text-white/50">✉️ info@pimsgundaling.com</p>
-        <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener"
+        <a href="https://nutten-scheduling-skirts-outline.trycloudflare.com/" target="_blank" rel="noopener"
            class="block font-body font-bold text-sm text-amber hover:text-gold transition-colors mt-2">
           🍽️ Dine at Farmstead Restaurant →
         </a>
@@ -361,7 +395,6 @@ tailwind.config = {
   </div>
 </footer>
 
-<!-- WhatsApp float -->
 <a href="https://wa.me/6281269669280?text=Hi+Gundaling+Farm%2C+saya+tertarik+dengan+produk+%2F+kunjungan+farm"
    target="_blank" rel="noopener" id="waFloat" aria-label="Chat on WhatsApp"
    class="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-xl opacity-0 scale-0 cursor-pointer"
