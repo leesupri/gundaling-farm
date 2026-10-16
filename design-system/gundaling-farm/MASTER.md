@@ -252,7 +252,7 @@ Alpine.js pattern — transparent → solid on scroll:
 
     <!-- Sister site link -->
     <li>
-      <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener"
+      <a href="https://interactive-era-packing-camel.trycloudflare.com/" target="_blank" rel="noopener"
          class="text-sm font-700 text-amber hover:text-gold transition-colors">
         🍽️ Farmstead Restaurant ↗
       </a>
@@ -390,7 +390,7 @@ SHARED FOOTER (identical on all pages)
         <p class="font-body text-sm text-white/50">🕐 09:00–17:00 Daily</p>
         <p class="font-body text-sm text-white/50">📞 +62 812-6966-9280</p>
         <p class="font-body text-sm text-white/50">✉️ info@pimsgundaling.com</p>
-        <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener"
+        <a href="https://interactive-era-packing-camel.trycloudflare.com/" target="_blank" rel="noopener"
            class="block font-body font-700 text-sm text-amber hover:text-gold transition-colors mt-2">
           🍽️ Dine at Farmstead Restaurant →
         </a>
@@ -406,7 +406,7 @@ SHARED FOOTER (identical on all pages)
     </p>
     <div class="flex gap-4">
       <a href="https://pimsgundaling.com" class="font-body text-xs text-white/25 hover:text-white/50 transition-colors">pimsgundaling.com</a>
-      <a href="http://127.0.0.1:8000/" class="font-body text-xs text-white/25 hover:text-white/50 transition-colors">gundalingfarmstead.com</a>
+      <a href="https://interactive-era-packing-camel.trycloudflare.com/" class="font-body text-xs text-white/25 hover:text-white/50 transition-colors">gundalingfarmstead.com</a>
     </div>
   </div>
 </footer>
@@ -689,7 +689,7 @@ SEO:
       Every dish at Gundaling Farmstead Restaurant starts here.
       Farm to fork — metres apart.
     [🍽️ Visit Farmstead Restaurant ↗] (large gold pill)
-      → http://127.0.0.1:8000/ target="_blank" rel="noopener"
+      → https://interactive-era-packing-camel.trycloudflare.com/ target="_blank" rel="noopener"
 
 ─── SECTION 6: TESTIMONIAL ──────────────────────────────────────────
   bg: farm-500, py-16, text-center
@@ -1242,7 +1242,7 @@ SCHEMA.ORG JSON-LD (index.html only — inside <head>)
     "closes": "17:00"
   }],
   "sameAs": [
-    "http://127.0.0.1:8000/",
+    "https://interactive-era-packing-camel.trycloudflare.com/",
     "https://pimsgundaling.com"
   ]
 }
